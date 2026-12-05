@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1410">
+  <title>Lughoverse — Jelajahi Bahasa Arab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/classroom.css">
+<script>try{if(sessionStorage.getItem("lughoverse-intro-seen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}</script>
+</head>
+<body class="intro-active">
+  <!-- LUGHOVERSE REALISTIC CINEMATIC OPENING -->
+  <div class="intro-screen" id="intro-screen" aria-label="Animasi pembuka Lughoverse">
+    <canvas class="intro-canvas" id="intro-canvas" aria-hidden="true"></canvas>
+
+    <div class="intro-universe" aria-hidden="true">
+      <div class="intro-volumetric-cone"></div>
+      <span class="nebula nebula-one"></span>
+      <span class="nebula nebula-two"></span>
+      <span class="orbit orbit-one"></span>
+      <span class="orbit orbit-two"></span>
+      <div class="intro-vignette"></div>
+    </div>
+
+    <div class="intro-portal" aria-hidden="true"></div>
+
+    <!-- 3D Perspective Stage for Articulated Bird-Wing Flight -->
+    <div class="intro-stage" id="intro-stage" aria-hidden="true">
+      <div class="intro-flight" id="intro-flight">
+        <!-- Inertial body lift/recoil synced to wing downstroke -->
+        <div class="bird-body-dynamics" id="bird-body-dynamics">
+          <div class="intro-wing-glow"></div>
+          <div class="intro-wake-trail"></div>
+
+          <!-- Left Wing: Articulated Inner Shoulder + Outer Primary Tip -->
+          <div class="wing-rig wing-rig-left" id="wing-rig-left">
+            <div class="wing-inner wing-inner-left">
+              <img class="intro-wing intro-wing-left" src="left-wing.png" alt="">
+              <div class="wing-specular wing-specular-left"></div>
+            </div>
+            <div class="wing-outer-pivot wing-outer-pivot-left">
+              <div class="wing-outer wing-outer-left">
+                <img class="intro-wing intro-wing-left" src="left-wing.png" alt="">
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Wing: Articulated Inner Shoulder + Outer Primary Tip -->
+          <div class="wing-rig wing-rig-right" id="wing-rig-right">
+            <div class="wing-inner wing-inner-right">
+              <img class="intro-wing intro-wing-right" src="right-wing.png" alt="">
+              <div class="wing-specular wing-specular-right"></div>
+            </div>
+            <div class="wing-outer-pivot wing-outer-pivot-right">
+              <div class="wing-outer wing-outer-right">
+                <img class="intro-wing intro-wing-right" src="right-wing.png" alt="">
+              </div>
+            </div>
+          </div>
+
+          <div class="emblem-core">
+            <img class="intro-emblem" src="emblem-center.png" alt="">
+            <div class="emblem-sheen"></div>
+          </div>
+        </div>
+
+        <span class="intro-arrival-ring"></span>
+        <span class="intro-arrival-ring ring-secondary"></span>
+        <span class="intro-arrival-flash"></span>
+      </div>
+    </div>
+
+    <div class="intro-wordmark" aria-hidden="true">
+      <span class="intro-kicker">PERJALANAN BARU DIMULAI</span>
+      <strong>LUGHOVERSE<span>.</span></strong>
+      <span class="intro-subtitle">Jelajahi Bahasa Arab. Kuasai Bahasanya.</span>
+    </div>
+
+    <!-- KALIXA Holographic & Physical Entrance -->
+    <div class="intro-companion" id="intro-companion" aria-hidden="true">
+      <div class="intro-companion-glow"></div>
+      <div class="holo-emitter-ring"></div>
+      <div class="intro-kalixa-wrap">
+        <svg class="intro-kalixa-art" viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KALIXA, robot belajar Lughoverse">
+          <defs>
+            <linearGradient id="introShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54e0b0"/><stop offset=".48" stop-color="#176B50"/><stop offset="1" stop-color="#0b382b"/></linearGradient>
+            <linearGradient id="introMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c8"/><stop offset="1" stop-color="#d59a42"/></linearGradient>
+            <linearGradient id="introScreen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#183e32"/><stop offset="1" stop-color="#081b15"/></linearGradient>
+            <filter id="introSoftGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- floating antenna -->
+          <path d="M180 56V34" stroke="#64e7bd" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="180" cy="23" r="13" fill="url(#introMetal)" stroke="#176B50" stroke-width="5"/>
+          <circle cx="176" cy="19" r="3.5" fill="#fff" opacity=".9"/>
+          <!-- side audio fins -->
+          <path d="M82 119Q48 111 48 145Q48 176 82 174M278 119Q312 111 312 145Q312 176 278 174" fill="url(#introMetal)" stroke="#0b4937" stroke-width="7"/>
+          <path d="M62 140h15M283 140h15" stroke="#fff0c8" stroke-width="5" stroke-linecap="round"/>
+          <!-- head shell -->
+          <rect x="70" y="54" width="220" height="190" rx="72" fill="url(#introShell)" stroke="#092e23" stroke-width="8"/>
+          <path d="M91 91Q180 46 269 91" fill="none" stroke="#9af2d4" stroke-width="6" opacity=".65" stroke-linecap="round"/>
+          <rect x="91" y="83" width="178" height="132" rx="48" fill="url(#introScreen)" stroke="#83e7c3" stroke-width="4"/>
+          <!-- expressive eyes with natural blink -->
+          <g class="kalixa-eyes">
+            <ellipse cx="143" cy="143" rx="14" ry="20" fill="#68e7bc" filter="url(#introSoftGlow)"/>
+            <ellipse cx="217" cy="143" rx="14" ry="20" fill="#68e7bc" filter="url(#introSoftGlow)"/>
+            <circle cx="147" cy="136" r="5" fill="#fff"/><circle cx="221" cy="136" r="5" fill="#fff"/>
+          </g>
+          <path d="M158 178Q180 196 202 178" fill="none" stroke="#9af2d4" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="119" cy="174" r="8" fill="#e9a18a" opacity=".65"/><circle cx="241" cy="174" r="8" fill="#e9a18a" opacity=".65"/>
+          <!-- compact armored torso -->
+          <path d="M108 239Q180 217 252 239L270 321Q180 355 90 321Z" fill="url(#introShell)" stroke="#092e23" stroke-width="8"/>
+          <path d="M126 250Q180 267 234 250" fill="none" stroke="#9af2d4" stroke-width="4" opacity=".65"/>
+          <rect x="143" y="267" width="74" height="48" rx="16" fill="#0a2b21" stroke="#e9b85b" stroke-width="3"/>
+          <text x="180" y="301" text-anchor="middle" font-size="27" font-family="serif" font-weight="bold" fill="#f4d58d">ع</text>
+          <!-- articulated arms -->
+          <path d="M105 259L68 292" stroke="#176B50" stroke-width="23" stroke-linecap="round"/><circle cx="64" cy="297" r="17" fill="url(#introMetal)" stroke="#0b4937" stroke-width="5"/>
+          <g class="kalixa-waving-arm">
+            <path d="M255 259L292 292" stroke="#176B50" stroke-width="23" stroke-linecap="round"/><circle cx="296" cy="297" r="17" fill="url(#introMetal)" stroke="#0b4937" stroke-width="5"/>
+          </g>
+          <!-- boots -->
+          <path d="M124 323L112 351Q109 365 128 367H157Q169 365 165 350L159 330M201 330L195 350Q191 365 204 367H232Q251 365 246 351L236 323" fill="#103d2e" stroke="#092e23" stroke-width="7"/>
+          <path d="M121 354h34M207 354h34" stroke="#e9b85b" stroke-width="5" stroke-linecap="round"/>
+          <!-- tiny shoulder lights -->
+          <circle cx="112" cy="245" r="6" fill="#f1c66f"/><circle cx="248" cy="245" r="6" fill="#f1c66f"/>
+        </svg>
+      </div>
+      <div class="intro-greeting">
+        <span class="greeting-spark">✦</span>
+        <div>
+          <strong>Hai, aku KALIXA!</strong>
+          <span>Siap menjelajahi alam semesta Bahasa Arab?</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="intro-final-star" aria-hidden="true">✦</div>
+    <div class="intro-film-grain" aria-hidden="true"></div>
+    <button class="intro-skip" id="intro-skip" type="button">Lewati intro <span aria-hidden="true">→</span></button>
+  </div>
+
+  <header class="navbar">
+    <a href="#" class="brand">
+      <img src="logo.png" alt="Logo Lughoverse" class="brand-logo">
+      <span>Lughoverse<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#home" class="active">Beranda</a>
+      <a href="#levels">Level</a>
+      <a href="#modes">Mode</a>
+      <a href="classroom.html">Ruang Kelas</a>
+      <a href="#modules">Modul</a>
+    </nav>
+    <div class="profile">
+      <div class="level-badge" id="profile-level">MTs</div>
+      <div class="xp-mini">
+        <span class="xp-mini-label">XP</span>
+        <strong id="xp-count-nav">120</strong>
+      </div>
+      <div class="avatar" aria-label="Profil pengguna">L</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">PERJALANAN BAHASA ARABMU DIMULAI DI SINI</span>
+        <h1>Jelajahi Bahasa Arab.<br><span>Kuasai Bahasanya.</span></h1>
+        <p class="hero-description">
+          Kuasai Nahwu dan Shorf melalui permainan interaktif. Mufradat dan Istima’ terintegrasi di setiap pelajaran — didampingi KALIXA, teman belajar AI-mu.
+        </p>
+        <div class="hero-buttons">
+          <a href="#levels" class="btn btn-primary">Pilih Level <span>→</span></a>
+          <a href="#modes" class="btn btn-secondary">Lihat Mode</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2</strong><span>Modul Inti</span></div>
+          <div><strong>2</strong><span>Jenjang Belajar</span></div>
+          <div><strong>2</strong><span>Mode Permainan</span></div>
+        </div>
+      </div>
+
+      <div class="hero-mascot">
+        <div class="mascot-glow"></div>
+        <svg class="kalixa-illustration" viewBox="0 0 360 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KALIXA, robot belajar Lughoverse">
+          <defs>
+            <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54e0b0"/><stop offset=".48" stop-color="#176B50"/><stop offset="1" stop-color="#0b382b"/></linearGradient>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c8"/><stop offset="1" stop-color="#d59a42"/></linearGradient>
+            <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#183e32"/><stop offset="1" stop-color="#081b15"/></linearGradient>
+            <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <!-- floating antenna -->
+          <path d="M180 56V34" stroke="#64e7bd" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="180" cy="23" r="13" fill="url(#metal)" stroke="#176B50" stroke-width="5"/>
+          <circle cx="176" cy="19" r="3.5" fill="#fff" opacity=".9"/>
+          <!-- side audio fins -->
+          <path d="M82 119Q48 111 48 145Q48 176 82 174M278 119Q312 111 312 145Q312 176 278 174" fill="url(#metal)" stroke="#0b4937" stroke-width="7"/>
+          <path d="M62 140h15M283 140h15" stroke="#fff0c8" stroke-width="5" stroke-linecap="round"/>
+          <!-- head shell -->
+          <rect x="70" y="54" width="220" height="190" rx="72" fill="url(#shell)" stroke="#092e23" stroke-width="8"/>
+          <path d="M91 91Q180 46 269 91" fill="none" stroke="#9af2d4" stroke-width="6" opacity=".65" stroke-linecap="round"/>
+          <rect x="91" y="83" width="178" height="132" rx="48" fill="url(#screen)" stroke="#83e7c3" stroke-width="4"/>
+          <!-- expressive eyes -->
+          <ellipse cx="143" cy="143" rx="14" ry="20" fill="#68e7bc" filter="url(#softGlow)"/>
+          <ellipse cx="217" cy="143" rx="14" ry="20" fill="#68e7bc" filter="url(#softGlow)"/>
+          <circle cx="147" cy="136" r="5" fill="#fff"/><circle cx="221" cy="136" r="5" fill="#fff"/>
+          <path d="M158 178Q180 196 202 178" fill="none" stroke="#9af2d4" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="119" cy="174" r="8" fill="#e9a18a" opacity=".65"/><circle cx="241" cy="174" r="8" fill="#e9a18a" opacity=".65"/>
+          <!-- compact armored torso -->
+          <path d="M108 239Q180 217 252 239L270 321Q180 355 90 321Z" fill="url(#shell)" stroke="#092e23" stroke-width="8"/>
+          <path d="M126 250Q180 267 234 250" fill="none" stroke="#9af2d4" stroke-width="4" opacity=".65"/>
+          <rect x="143" y="267" width="74" height="48" rx="16" fill="#0a2b21" stroke="#e9b85b" stroke-width="3"/>
+          <text x="180" y="301" text-anchor="middle" font-size="27" font-family="serif" font-weight="bold" fill="#f4d58d">ع</text>
+          <!-- articulated arms -->
+          <path d="M105 259L68 292" stroke="#176B50" stroke-width="23" stroke-linecap="round"/><circle cx="64" cy="297" r="17" fill="url(#metal)" stroke="#0b4937" stroke-width="5"/>
+          <path d="M255 259L292 292" stroke="#176B50" stroke-width="23" stroke-linecap="round"/><circle cx="296" cy="297" r="17" fill="url(#metal)" stroke="#0b4937" stroke-width="5"/>
+          <!-- boots -->
+          <path d="M124 323L112 351Q109 365 128 367H157Q169 365 165 350L159 330M201 330L195 350Q191 365 204 367H232Q251 365 246 351L236 323" fill="#103d2e" stroke="#092e23" stroke-width="7"/>
+          <path d="M121 354h34M207 354h34" stroke="#e9b85b" stroke-width="5" stroke-linecap="round"/>
+          <!-- tiny shoulder lights -->
+          <circle cx="112" cy="245" r="6" fill="#f1c66f"/><circle cx="248" cy="245" r="6" fill="#f1c66f"/>
+        </svg>
+        <div class="mascot-message">
+          <span class="message-sparkle">✦</span>
+          <div>
+            <strong>Hai, aku KALIXA!</strong>
+            <p>Siap menjelajahi Bahasa Arab?</p>
+          </div>
+        </div>
+        <div class="floating-star star-one">✦</div>
+        <div class="floating-star star-two">✧</div>
+      </div>
+    </section>
+
+    <!-- SATU HARI SATU MUFRADAT + XP (moved to top) -->
+    <section class="section container top-highlight">
+      <div class="highlight-grid">
+        <!-- One Day One Mufradat -->
+        <article class="word-card glass-card">
+          <div class="word-content">
+            <span class="word-category">SATU HARI SATU MUFRADAT</span>
+            <h3 lang="ar" dir="rtl">مَرْحَبًا</h3>
+            <p class="transliteration">Marhaban</p>
+            <p class="word-meaning">Halo / Selamat datang</p>
+          </div>
+          <div class="word-example">
+            <span>CONTOH KALIMAT</span>
+            <p lang="ar" dir="rtl">مَرْحَبًا، كَيْفَ حَالُكَ؟</p>
+            <p>Halo, apa kabarmu?</p>
+          </div>
+        </article>
+
+        <!-- XP Card -->
+        <div class="xp-card glass-card">
+          <span class="eyebrow">PROGRESMU</span>
+          <h2>Terus Maju!</h2>
+          <p>Selesaikan pelajaran dan tantangan untuk mendapatkan XP.</p>
+          <div class="xp-display">
+            <span>XP KAMU</span>
+            <strong id="xp-count">120</strong>
+            <span class="xp-symbol">✦</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. LEVELS -->
+    <section class="section container" id="levels">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LANGKAH 1</span>
+          <h2>Pilih jenjangmu</h2>
+          <p>Pilih jenjang yang sesuai dengan kemampuanmu saat ini.</p>
+        </div>
+      </div>
+      <div class="level-grid two-cols">
+        <button class="level-card selected" data-level="MTs">
+          <span class="level-number">01</span>
+          <span class="level-name">MTs</span>
+          <span class="level-arabic" lang="ar">مُتَوَسِّطَة</span>
+          <span class="level-description">Dasar hingga menengah. Cocok untuk siswa MTs.</span>
+          <span class="level-tag">MTs</span>
+        </button>
+        <button class="level-card" data-level="MA">
+          <span class="level-number">02</span>
+          <span class="level-name">MA</span>
+          <span class="level-arabic" lang="ar">ثَانَوِيَّة</span>
+          <span class="level-description">Menengah hingga lanjutan. Cocok untuk siswa MA.</span>
+          <span class="level-tag">MA</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. MODES (Solo / Group) - appears after level chosen -->
+    <section class="section container" id="modes" style="display: none;">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LANGKAH 2</span>
+          <h2>Bagaimana kamu ingin belajar?</h2>
+          <p>Pilih Belajar Solo untuk latihan mandiri, atau Belajar Kelompok untuk bermain bersama teman di perangkat yang sama.</p>
+        </div>
+      </div>
+      <div class="mode-grid three-cols">
+        <article class="mode-card solo-card mode-select-card" data-mode="solo">
+          <div class="mode-icon">🎯</div>
+          <span class="mode-label">PERJALANAN PRIBADIMU</span>
+          <h3>Belajar Solo</h3>
+          <p>Latih Nahwu dan Shorf dengan kecepatanmu sendiri. Progres dan XP disimpan untukmu.</p>
+          <button class="btn btn-primary mode-button" data-mode="solo">Pilih Solo <span>→</span></button>
+        </article>
+        <article class="mode-card group-card mode-select-card" data-mode="group">
+          <div class="mode-icon">⚡</div>
+          <span class="mode-label">BELAJAR BERSAMA</span>
+          <h3>Belajar Kelompok</h3>
+          <p>Bermain dengan 2–4 teman di perangkat yang sama. Bergiliran dan bersaing meraih skor tertinggi.</p>
+          <button class="btn btn-dark mode-button" data-mode="group">Pilih Kelompok <span>→</span></button>
+        </article>
+        <a href="classroom.html" class="mode-card teacher-card" style="text-decoration:none; color:inherit; display:block;">
+          <div class="mode-icon">🎓</div>
+          <span class="mode-label">KELAS LANGSUNG</span>
+          <h3>Ruang Guru</h3>
+          <p>Guru membuat ruang kelas, siswa bergabung dengan kode. Guru mengontrol soal dan melihat jawaban siswa secara langsung.</p>
+          <span class="btn btn-gold">Masuk Ruang Kelas <span>→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. MODULES (Nahwu / Shorf) - appears after mode chosen -->
+    <section class="section container modules-section" id="modules" style="display: none;">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">LANGKAH 3</span>
+          <h2>Pilih modulmu</h2>
+          <p>
+            Level: <strong id="selected-level-text">MTs</strong> · 
+            Mode: <strong id="selected-mode-text">Solo</strong>
+          </p>
+        </div>
+      </div>
+      <div class="mode-grid modules-grid two-cols">
+        <a href="#" class="mode-card solo-card module-card" id="link-nahwu" style="text-decoration:none; color:inherit;">
+          <div class="mode-icon">🔤</div>
+          <span class="mode-label">TATA BAHASA</span>
+          <h3>Nahwu</h3>
+          <p>Latih kaidah Nahwu melalui permainan interaktif. Dilengkapi Mufradat harian dan bantuan KALIXA.</p>
+        </a>
+        <a href="#" class="mode-card solo-card module-card" id="link-shorf" style="text-decoration:none; color:inherit;">
+          <div class="mode-icon">🔄</div>
+          <span class="mode-label">MORFOLOGI</span>
+          <h3>Shorf</h3>
+          <p>Pelajari pembentukan kata Arab melalui latihan wazan, akar kata, dan jenis kata.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#" class="brand footer-brand">
+      <img src="logo.png" alt="Logo Lughoverse" class="brand-logo">
+      <span>Lughoverse<span class="brand-dot">.</span></span>
+    </a>
+    <p>Jelajahi Bahasa Arab. Kuasai Bahasanya. Belajar Bersama.</p>
+    <span>© 2026 Proyek Belajar Lughoverse</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

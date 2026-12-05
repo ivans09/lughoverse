@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1410">
+  <title>Ruang Guru — Lughoverse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/classroom.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Logo Lughoverse" class="brand-logo">
+      <span>Lughoverse<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="index.html">Beranda</a>
+      <a href="nahwu.html">Nahwu</a>
+      <a href="classroom.html" class="active">Ruang Kelas</a>
+    </nav>
+  </header>
+
+  <main class="cr-page">
+    <div class="cr-wrap">
+
+      <!-- ENTRY: choose role -->
+      <section id="view-entry">
+        <div class="cr-hero">
+          <span class="eyebrow">KELAS LANGSUNG</span>
+          <h1>Ruang Guru</h1>
+          <p>Guru membuat ruang kelas dan mengontrol pelajaran. Siswa bergabung memakai kode ruang.</p>
+        </div>
+        <div class="cr-grid">
+          <div class="cr-panel glass-card">
+            <h3>🎓 Saya Guru</h3>
+            <p class="sub">Buat ruang baru dan dapatkan kode untuk dibagikan ke siswa.</p>
+            <div class="cr-field">
+              <label for="teacher-name">NAMA GURU</label>
+              <input class="cr-input" id="teacher-name" maxlength="30" placeholder="Contoh: Ustadz Ahmad">
+            </div>
+            <button class="btn btn-gold" id="btn-create">Buat Ruang <span>→</span></button>
+          </div>
+          <div class="cr-panel glass-card">
+            <h3>🧑‍🎓 Saya Siswa</h3>
+            <p class="sub">Masukkan kode dari gurumu untuk masuk ke ruang kelas.</p>
+            <div class="cr-field">
+              <label for="student-name">NAMA KAMU</label>
+              <input class="cr-input" id="student-name" maxlength="30" placeholder="Nama siswa">
+            </div>
+            <div class="cr-field">
+              <label for="join-code">KODE RUANG</label>
+              <input class="cr-input cr-code-input" id="join-code" maxlength="5" placeholder="•••••">
+            </div>
+            <button class="btn btn-primary" id="btn-join">Gabung <span>→</span></button>
+          </div>
+        </div>
+        <p class="cr-note">Catatan: versi ini adalah prototipe yang berjalan di satu browser (beberapa tab). Untuk kelas lintas perangkat, ruang perlu dihubungkan ke server.</p>
+      </section>
+
+      <!-- TEACHER VIEW -->
+      <section id="view-teacher" class="hidden">
+        <div class="cr-topbar glass-card">
+          <div><span class="cr-code-label">KODE RUANG</span><div class="cr-code" id="t-code">-----</div></div>
+          <div><span class="cr-code-label">SISWA</span><strong id="t-count" style="color:#fff;font-size:1.4rem;">0</strong></div>
+          <div class="cr-top-actions">
+            <button class="btn btn-secondary btn-sm" id="btn-copy">Salin Kode</button>
+            <button class="btn btn-secondary btn-sm" id="btn-end">Akhiri Kelas</button>
+          </div>
+        </div>
+
+        <div class="cr-tabs" id="t-tabs">
+          <button type="button" data-act="quiz" class="active">⚡ Kuis Langsung</button>
+          <button type="button" data-act="board">📝 Papan I’rab</button>
+          <button type="button" data-act="vocab">📖 Tukar Kosakata</button>
+        </div>
+
+        <div class="cr-layout">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div id="t-act-quiz" style="display:flex;flex-direction:column;gap:20px;">
+            <div class="cr-panel glass-card cr-live">
+              <h3>Soal Aktif</h3>
+              <div id="t-live"></div>
+            </div>
+            <div class="cr-panel glass-card">
+              <h3>Bank Soal</h3>
+              <p class="sub">Pilih soal untuk dikirim ke semua siswa.</p>
+              <select class="cr-input" id="bank-level" aria-label="Filter tingkat"><option value="all">Semua tingkat</option><option value="MTs">MTs (dasar)</option><option value="MA">MA (lebih sulit)</option></select>
+              <div class="cr-bank" id="t-bank"></div>
+            </div>
+            </div>
+
+            <div id="t-act-board" class="hidden" style="display:flex;flex-direction:column;gap:20px;">
+              <div class="cr-panel glass-card">
+                <h3>Papan I’rab</h3>
+                <p class="sub">Kirim kalimat. Siswa menandai kedudukan tiap kata (— = bukan isim mu’rab), lalu diskusikan bersama.</p>
+                <div class="cr-bank" id="board-picker"></div>
+              </div>
+              <div class="cr-panel glass-card">
+                <div id="t-board-live"></div>
+            <ul class="cr-notes" id="t-board-notes"></ul>
+            <div class="note-row"><input class="cr-input" id="t-note" maxlength="100" placeholder="Tulis komentar diskusi…"><button class="btn btn-secondary btn-sm" id="t-note-btn">Kirim</button></div>
+              </div>
+            </div>
+
+            <div id="t-act-vocab" class="hidden cr-panel glass-card">
+              <h3>Tukar Kosakata</h3>
+              <p class="sub">Guru dan siswa menambahkan kata. Guru bisa menghapus kata yang kurang tepat.</p>
+              <div class="cr-field"><input class="cr-input" id="t-v-ar" dir="rtl" maxlength="30" placeholder="الكلمة بالعربية"></div>
+            <div class="cr-field"><input class="cr-input" id="t-v-mean" maxlength="40" placeholder="Arti (Indonesia)"></div>
+            <div class="cr-field"><input class="cr-input" id="t-v-ex" dir="rtl" maxlength="80" placeholder="مثال جملة (opsional)"></div>
+            <button class="btn btn-primary btn-sm" id="t-v-add">Tambah Kata +</button>
+            <ul class="cr-vocab" id="t-v-list"></ul>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="cr-panel glass-card">
+              <h3>Siswa & Skor</h3>
+              <ul class="cr-students" id="t-students"></ul>
+            </div>
+            <div class="cr-panel glass-card">
+              <h3>Kontrol Kelas</h3>
+              <div class="cr-field">
+                <label for="t-announce">PENGUMUMAN</label>
+                <input class="cr-input" id="t-announce" maxlength="140" placeholder="Pesan untuk siswa…">
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-announce">Kirim Pengumuman</button>
+              <div class="cr-field" style="margin-top:18px;">
+                <label for="t-meet">LINK VIDEO (ZOOM / MEET / JITSI)</label>
+                <input class="cr-input" id="t-meet" placeholder="https://…">
+              </div>
+              <button class="btn btn-secondary btn-sm" id="btn-meet">Simpan Link</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT VIEW -->
+      <section id="view-student" class="hidden">
+        <div class="cr-topbar glass-card">
+          <div><span class="cr-code-label">RUANG</span><div class="cr-code" id="s-code">-----</div></div>
+          <div><span class="cr-code-label">GURU</span><strong id="s-teacher" style="color:#fff;"></strong></div>
+          <div><span class="cr-code-label">SKOR KAMU</span><strong id="s-score" style="color:var(--gold);font-size:1.4rem;">0</strong></div>
+          <div class="cr-top-actions">
+            <a class="btn btn-gold btn-sm hidden" id="s-meet" target="_blank" rel="noopener noreferrer">Buka Video</a>
+            <button class="btn btn-secondary btn-sm" id="btn-leave">Keluar</button>
+          </div>
+        </div>
+        <div id="s-banner" class="cr-banner hidden"></div>
+        <div class="cr-layout">
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="cr-panel glass-card cr-live" id="s-question"></div>
+            <div class="cr-panel glass-card hidden" id="s-act-board">
+              <h3>Papan I’rab</h3>
+              <div id="s-board-live"></div>
+            <ul class="cr-notes" id="s-board-notes"></ul>
+            <div class="note-row"><input class="cr-input" id="s-note" maxlength="100" placeholder="Tulis komentar diskusi…"><button class="btn btn-secondary btn-sm" id="s-note-btn">Kirim</button></div>
+            </div>
+            <div class="cr-panel glass-card hidden" id="s-act-vocab">
+              <h3>Tukar Kosakata</h3>
+              <div class="cr-field"><input class="cr-input" id="s-v-ar" dir="rtl" maxlength="30" placeholder="الكلمة بالعربية"></div>
+            <div class="cr-field"><input class="cr-input" id="s-v-mean" maxlength="40" placeholder="Arti (Indonesia)"></div>
+            <div class="cr-field"><input class="cr-input" id="s-v-ex" dir="rtl" maxlength="80" placeholder="مثال جملة (opsional)"></div>
+            <button class="btn btn-primary btn-sm" id="s-v-add">Tambah Kata +</button>
+            <ul class="cr-vocab" id="s-v-list"></ul>
+            </div>
+          </div>
+          <div class="cr-panel glass-card">
+            <h3>Peringkat</h3>
+            <ul class="cr-students" id="s-board"></ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/mufradat-data.js"></script>
+  <script src="js/nahwu-data.js"></script>
+  <script src="js/activities-data.js"></script>
+  <script src="js/classroom.js"></script>
+</body>
+</html>
